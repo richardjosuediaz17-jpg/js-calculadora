@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculadora científica avanzada con múltiples modos" />
+  <title>Js calculadora</title>
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+ 
+  <link rel="stylesheet" href="calculator-estilo.css" />
+</head>
+<body>
+ 
+ 
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+ 
+  <div class="app-shell">
+ 
+    <!-- ── HEADER ── -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <span class="brand-name">Js calculadora</span>
+      </div>
+      <p class="brand-sub">Calculadora Avanzada</p>
+    </header>
+ 
+    <!-- ── MODE TABS ── -->
+    <nav class="mode-tabs" role="tablist" aria-label="Modos de calculadora">
+      <button class="tab tab--active" role="tab" aria-selected="true"  data-mode="standard"    aria-controls="panel-standard">Estándar</button>
+      <button class="tab"             role="tab" aria-selected="false" data-mode="scientific"  aria-controls="panel-scientific">Científica</button>
+      <button class="tab"             role="tab" aria-selected="false" data-mode="converter"   aria-controls="panel-converter">Conversor</button>
+      <button class="tab"             role="tab" aria-selected="false" data-mode="financial"   aria-controls="panel-financial">Financiera</button>
+    </nav>
+ 
+
+    <section id="panel-standard" class="panel panel--calc" role="tabpanel" aria-label="Calculadora estándar">
+ 
+      <!-- Display -->
+      <div class="display" aria-live="polite" aria-atomic="true">
+        <div class="display__history" id="history" aria-label="Historial de operación"></div>
+        <div class="display__expression" id="expression" aria-label="Expresión actual"></div>
+        <div class="display__main" id="main-display" aria-label="Resultado">0</div>
+        <div class="display__memory-badge" id="memory-badge" hidden aria-label="Valor en memoria">M</div>
+      </div>
+ 
+      <!-- Botones estándar -->
+      <div class="keypad keypad--standard" id="keypad-standard" role="group" aria-label="Teclado estándar">
+ 
+        <!-- Fila utilitaria -->
+        <button class="btn btn--util btn--wide2" data-action="memory-recall"  title="Memory Recall">MR</button>
+        <button class="btn btn--util"            data-action="memory-clear"   title="Memory Clear">MC</button>
+        <button class="btn btn--util"            data-action="memory-add"     title="Memory Add">M+</button>
+        <button class="btn btn--util"            data-action="memory-sub"     title="Memory Subtract">M−</button>
+ 
+        <!-- Fila 1 -->
+        <button class="btn btn--func" data-action="clear-all">AC</button>
+        <button class="btn btn--func" data-action="toggle-sign">+/−</button>
+        <button class="btn btn--func" data-action="percent">%</button>
+        <button class="btn btn--op"   data-action="operator" data-value="÷">÷</button>
+ 
+        <!-- Fila 2 -->
+        <button class="btn btn--num" data-action="digit" data-value="7">7</button>
+        <button class="btn btn--num" data-action="digit" data-value="8">8</button>
+        <button class="btn btn--num" data-action="digit" data-value="9">9</button>
+        <button class="btn btn--op"  data-action="operator" data-value="×">×</button>
+ 
+        <!-- Fila 3 -->
+        <button class="btn btn--num" data-action="digit" data-value="4">4</button>
+        <button class="btn btn--num" data-action="digit" data-value="5">5</button>
+        <button class="btn btn--num" data-action="digit" data-value="6">6</button>
+        <button class="btn btn--op"  data-action="operator" data-value="−">−</button>
+ 
+        <!-- Fila 4 -->
+        <button class="btn btn--num" data-action="digit" data-value="1">1</button>
+        <button class="btn btn--num" data-action="digit" data-value="2">2</button>
+        <button class="btn btn--num" data-action="digit" data-value="3">3</button>
+        <button class="btn btn--op"  data-action="operator" data-value="+">+</button>
+ 
+        <!-- Fila 5 -->
+        <button class="btn btn--num btn--wide2" data-action="digit" data-value="0">0</button>
+        <button class="btn btn--num"            data-action="decimal">.</button>
+        <button class="btn btn--eq"             data-action="equals">=</button>
+ 
+        <!-- Backspace (fuera de grid, posicionado con CSS) -->
+        <button class="btn btn--func btn--back" data-action="backspace" aria-label="Borrar último carácter">⌫</button>
+      </div>
+    </section>
+ 
+  
+    <section id="panel-scientific" class="panel panel--calc panel--hidden" role="tabpanel" aria-label="Calculadora científica">
+ 
+      <!-- Mismo display (clon visual) -->
+      <div class="display" aria-live="polite" aria-atomic="true">
+        <div class="display__history" id="sci-history"></div>
+        <div class="display__expression" id="sci-expression"></div>
+        <div class="display__main" id="sci-display">0</div>
+      </div>
+ 
+      <div class="keypad keypad--scientific" id="keypad-scientific" role="group" aria-label="Teclado científico">
+ 
+        <!-- Fila funciones científicas -->
+        <button class="btn btn--sci" data-sci="sin">sin</button>
+        <button class="btn btn--sci" data-sci="cos">cos</button>
+        <button class="btn btn--sci" data-sci="tan">tan</button>
+        <button class="btn btn--sci" data-sci="asin">sin⁻¹</button>
+        <button class="btn btn--sci" data-sci="acos">cos⁻¹</button>
+        <button class="btn btn--sci" data-sci="atan">tan⁻¹</button>
+ 
+        <button class="btn btn--sci" data-sci="log">log</button>
+        <button class="btn btn--sci" data-sci="ln">ln</button>
+        <button class="btn btn--sci" data-sci="sqrt">√</button>
+        <button class="btn btn--sci" data-sci="cbrt">∛</button>
+        <button class="btn btn--sci" data-sci="pow2">x²</button>
+        <button class="btn btn--sci" data-sci="pow3">x³</button>
+ 
+        <button class="btn btn--sci" data-sci="pi">π</button>
+        <button class="btn btn--sci" data-sci="e">e</button>
+        <button class="btn btn--sci" data-sci="inv">1/x</button>
+        <button class="btn btn--sci" data-sci="abs">|x|</button>
+        <button class="btn btn--sci" data-sci="fact">n!</button>
+        <button class="btn btn--sci" data-sci="exp">EXP</button>
+ 
+        <!-- Fila de control -->
+        <button class="btn btn--func" data-action="clear-all-sci">AC</button>
+        <button class="btn btn--func" data-action="toggle-sign-sci">+/−</button>
+        <button class="btn btn--func" data-action="percent-sci">%</button>
+        <button class="btn btn--op"   data-action="operator-sci" data-value="÷">÷</button>
+        <button class="btn btn--func" data-action="backspace-sci" aria-label="Borrar">borrar</button>
+        <button class="btn btn--func" data-sci="open-paren">(</button>
+        <button class="btn btn--func" data-sci="close-paren">)</button>
+        <button class="btn btn--op"   data-action="operator-sci" data-value="^">xʸ</button>
+ 
+        <!-- Dígitos + ops -->
+        <button class="btn btn--num" data-sci-digit="7">7</button>
+        <button class="btn btn--num" data-sci-digit="8">8</button>
+        <button class="btn btn--num" data-sci-digit="9">9</button>
+        <button class="btn btn--op"  data-action="operator-sci" data-value="×">×</button>
+ 
+        <button class="btn btn--num" data-sci-digit="4">4</button>
+        <button class="btn btn--num" data-sci-digit="5">5</button>
+        <button class="btn btn--num" data-sci-digit="6">6</button>
+        <button class="btn btn--op"  data-action="operator-sci" data-value="−">−</button>
+ 
+        <button class="btn btn--num" data-sci-digit="1">1</button>
+        <button class="btn btn--num" data-sci-digit="2">2</button>
+        <button class="btn btn--num" data-sci-digit="3">3</button>
+        <button class="btn btn--op"  data-action="operator-sci" data-value="+">+</button>
+ 
+        <button class="btn btn--num btn--wide2" data-sci-digit="0">0</button>
+        <button class="btn btn--num"            data-action="decimal-sci">.</button>
+        <button class="btn btn--eq"             data-action="equals-sci">=</button>
+ 
+        <!-- Ángulo toggle -->
+        <div class="angle-toggle" role="group" aria-label="Unidad de ángulo">
+          <button class="angle-btn angle-btn--active" id="btn-deg" data-angle="deg">DEG</button>
+          <button class="angle-btn"                   id="btn-rad" data-angle="rad">RAD</button>
+        </div>
+      </div>
+    </section>
+ 
+    <section id="panel-converter" class="panel panel--hidden" role="tabpanel" aria-label="Conversor de unidades">
+      <div class="converter">
+ 
+        <div class="conv-category-bar" role="group" aria-label="Categoría de conversión">
+          <button class="conv-cat-btn conv-cat-btn--active" data-cat="length"> Longitud</button>
+          <button class="conv-cat-btn" data-cat="weight">Masa</button>
+          <button class="conv-cat-btn" data-cat="temp"> Temp</button>
+          <button class="conv-cat-btn" data-cat="area"> Área</button>
+          <button class="conv-cat-btn" data-cat="volume"> Vol</button>
+          <button class="conv-cat-btn" data-cat="speed">Vel</button>
+          <button class="conv-cat-btn" data-cat="time"> Tiempo</button>
+          <button class="conv-cat-btn" data-cat="data"> Datos</button>
+        </div>
+ 
+        <div class="conv-box">
+          <div class="conv-field">
+            <label class="conv-label" for="conv-from-val">Valor</label>
+            <div class="conv-input-row">
+              <input type="number" id="conv-from-val" class="conv-input" placeholder="0" step="any" />
+              <select id="conv-from-unit" class="conv-select" aria-label="Unidad origen"></select>
+            </div>
+          </div>
+ 
+          <button class="conv-swap" id="conv-swap" aria-label="Intercambiar unidades" title="Swap">⇅</button>
+ 
+          <div class="conv-field">
+            <label class="conv-label" for="conv-to-val">Resultado</label>
+            <div class="conv-input-row">
+              <input type="number" id="conv-to-val" class="conv-input conv-input--result" readonly placeholder="—" />
+              <select id="conv-to-unit" class="conv-select" aria-label="Unidad destino"></select>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="conv-formula-box" id="conv-formula" aria-live="polite"></div>
+ 
+      </div>
+    </section>
+ 
+    <!-- ══════════════════════════════════════
+         PANEL: FINANCIERA
+    ══════════════════════════════════════ -->
+    <section id="panel-financial" class="panel panel--hidden" role="tabpanel" aria-label="Calculadora financiera">
+      <div class="financial">
+ 
+        <div class="fin-tabs" role="group" aria-label="Herramienta financiera">
+          <button class="fin-tab fin-tab--active" data-fin="interest">Interés compuesto</button>
+          <button class="fin-tab" data-fin="loan">Préstamo / Cuota</button>
+          <button class="fin-tab" data-fin="tip">Propina</button>
+          <button class="fin-tab" data-fin="discount">Descuento</button>
+        </div>
+ 
+        <!-- Interés compuesto -->
+        <div class="fin-panel" id="fin-interest">
+          <div class="fin-field">
+            <label class="fin-label" for="fi-principal">Capital inicial ($)</label>
+            <input type="number" id="fi-principal" class="fin-input" placeholder="10000" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fi-rate">Tasa anual (%)</label>
+            <input type="number" id="fi-rate" class="fin-input" placeholder="5" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fi-years">Años</label>
+            <input type="number" id="fi-years" class="fin-input" placeholder="10" min="0" step="1"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fi-freq">Capitalización</label>
+            <select id="fi-freq" class="conv-select" style="width:100%">
+              <option value="1">Anual</option>
+              <option value="2">Semestral</option>
+              <option value="4">Trimestral</option>
+              <option value="12" selected>Mensual</option>
+              <option value="365">Diaria</option>
+            </select>
+          </div>
+          <button class="btn-calc-fin" id="fi-calc">Calcular</button>
+          <div class="fin-result" id="fi-result" aria-live="polite"></div>
+        </div>
+ 
+        <!-- Préstamo -->
+        <div class="fin-panel fin-panel--hidden" id="fin-loan">
+          <div class="fin-field">
+            <label class="fin-label" for="fl-amount">Monto del préstamo ($)</label>
+            <input type="number" id="fl-amount" class="fin-input" placeholder="50000" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fl-rate">Tasa anual (%)</label>
+            <input type="number" id="fl-rate" class="fin-input" placeholder="8" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fl-months">Plazo (meses)</label>
+            <input type="number" id="fl-months" class="fin-input" placeholder="60" min="1" step="1"/>
+          </div>
+          <button class="btn-calc-fin" id="fl-calc">Calcular cuota</button>
+          <div class="fin-result" id="fl-result" aria-live="polite"></div>
+        </div>
+ 
+        <!-- Propina -->
+        <div class="fin-panel fin-panel--hidden" id="fin-tip">
+          <div class="fin-field">
+            <label class="fin-label" for="ft-bill">Total de la cuenta ($)</label>
+            <input type="number" id="ft-bill" class="fin-input" placeholder="85.50" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="ft-tip">Propina (%)</label>
+            <input type="number" id="ft-tip" class="fin-input" placeholder="15" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="ft-people">Personas</label>
+            <input type="number" id="ft-people" class="fin-input" placeholder="2" min="1" step="1"/>
+          </div>
+          <button class="btn-calc-fin" id="ft-calc">Calcular</button>
+          <div class="fin-result" id="ft-result" aria-live="polite"></div>
+        </div>
+ 
+        <!-- Descuento -->
+        <div class="fin-panel fin-panel--hidden" id="fin-discount">
+          <div class="fin-field">
+            <label class="fin-label" for="fd-price">Precio original ($)</label>
+            <input type="number" id="fd-price" class="fin-input" placeholder="200" min="0" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fd-discount">Descuento (%)</label>
+            <input type="number" id="fd-discount" class="fin-input" placeholder="30" min="0" max="100" step="any"/>
+          </div>
+          <div class="fin-field">
+            <label class="fin-label" for="fd-tax">IVA / Impuesto (%)</label>
+            <input type="number" id="fd-tax" class="fin-input" placeholder="0" min="0" step="any"/>
+          </div>
+          <button class="btn-calc-fin" id="fd-calc">Calcular precio final</button>
+          <div class="fin-result" id="fd-result" aria-live="polite"></div>
+        </div>
+ 
+      </div>
+    </section>
+ 
+    <!-- ── HISTORIAL ── -->
+    <aside class="history-panel" id="history-panel" aria-label="Historial de cálculos">
+      <div class="history-header">
+        <span class="history-title">Historial</span>
+        <button class="history-clear" id="clear-history" aria-label="Limpiar historial">✕ Limpiar</button>
+      </div>
+      <ul class="history-list" id="history-list" aria-label="Lista de cálculos anteriores">
+        <li class="history-empty">Sin cálculos aún</li>
+      </ul>
+    </aside>
+ 
+  </div><!-- /app-shell -->
+ 
+  <script src="calculator-logic.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!--Estilo Script-->
+
+    <script src="21-cosas.js"></script>
+</body>
+</html
